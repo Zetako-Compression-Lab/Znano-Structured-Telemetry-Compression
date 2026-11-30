@@ -8,7 +8,7 @@ ZNano is built for structured device payloads where exact reconstruction, small 
 
 ## NanoV3.1 vs ZNano v4
 
-On 17 telemetry batches, ZNano v4 used 43.46% fewer compressed bytes than NanoV3.1 and decoded 7.70× faster on an Apple M4. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](docs/benchmarks/2026-12-01-nanov31-vs-znano-v4/README.md)
+On 17 telemetry batches, ZNano v4 used 43.46% fewer compressed bytes than NanoV3.1 and decoded 7.70× faster on an Apple M4. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](https://github.com/Zetako-Compression-Lab/Znano-Structured-Telemetry-Compression/tree/main/docs/benchmarks/2026-12-01-nanov31-vs-znano-v4)
 
 ## ZNano v4 application benchmarks
 
