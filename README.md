@@ -6,6 +6,10 @@
 
 ZNano is built for structured device payloads where exact reconstruction, small implementation footprint, predictable integration behavior, and measurable bandwidth reduction matter. This repository is the **public technical showcase** for ZNano. The proprietary core source, protected releases, internal test tooling, and customer-specific integrations remain private.
 
+## NanoV3.1 vs ZNano v4
+
+On 17 telemetry batches, ZNano v4 used 43.46% fewer compressed bytes than NanoV3.1 and decoded 7.70× faster on an Apple M4. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](docs/benchmarks/2026-12-01-nanov31-vs-znano-v4/README.md)
+
 ## ZNano v4 application benchmarks
 
 ZNano v4 reduced the byte count by 58.9% on satellite telemetry, 38.0% on drone telemetry, 84.3% on smart meters and 79.5% on maritime AIS messages. All 107,869 batches decoded byte for byte. [Read the December 2026 results and methodology](docs/benchmarks/2026-12-01-znano-v4/README.md)

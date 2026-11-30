@@ -1,0 +1,104 @@
+{
+  "started": "2026-12-01T02:17:50+08:00",
+  "host": "macOS-27.2.1-arm64-arm-64bit",
+  "cpu": "Apple M4",
+  "compiler": "Apple clang version 21.0.0 (clang-2100.3.34.2)",
+  "samples_per_operation": 9,
+  "target_sample_ms": 8.0,
+  "input_files_sha256": {
+    "HYDRUS-F06-006-WATER.txt": "e3d0344c0418209aefeaab2bc13a678b8aecbd1ed8f39004e38b0601cc99f8cb",
+    "LANDIS_GYR_E450.txt": "9308b772fc59c51fb6e637fdbaec6f91ddeff5e20581904069c7d14c4fee1e12",
+    "NEO-M8-FW3.txt": "9c97c0fe9a9043b6942b6c71a30bb35866a5ec2ffb103e788c09d1562746b2a1",
+    "SHARKY-775-159.txt": "c41c4ff654833445ce54694b8285b132474dc8e5037ad91a18ec2a54a1f1f55b"
+  },
+  "sources_sha256": {
+    "nanoV3.cpp": "c8cc4db48208207e4f36f008bfc9532bf253749ca89913f55ccf7262dbe4b792",
+    "nano_api.cpp": "319c4dcb6898a38ac60340cd9da715c80f7fab6bebb8e592ce01890bfabc964f",
+    "znano4_cli.c": "7026778df3f74dd2ad4f8005c68105b04b3fd13d7095f84f3772252e660261e9",
+    "znano4_enc.c": "75dd351fe9c006b1040906ced463b228e455e8ca800786f963c0dcf750b0628f",
+    "znano4_dec.c": "3f342c34a4dc892f5ee7c572ac1368b1c845451817ff8b1036ed4357476e5bf9",
+    "znano4.h": "1db4f804e5288bfc84e4ce39e74aea999980fb20f5800f4e77652682a30815e4",
+    "znano4_dec.h": "af1a817fe27f2fe58d3d7f6def59175a029e8ca2009970653410597a5bdd2a97",
+    "znano4_enc.h": "b4b024a07bc644da6185ccad16c171afda662ea3a35af13e47a4e6b0565e354d",
+    "bench.cpp": "4b6d6123424a99e9d50f6781bb31e214e655332605b88f2b1fd7585187dc3d5a",
+    "run.py": "e16be64a14bebb8bf9bc3703e52e3489be48bc989a44867ff673df3809f9a44e"
+  },
+  "commands": [
+    [
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "nanoV3.cpp",
+      "-o",
+      "nanov3"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-std=c11",
+      "znano4_cli.c",
+      "znano4_enc.c",
+      "znano4_dec.c",
+      "-o",
+      "znano4"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-I",
+      ".",
+      "-c",
+      "znano4_enc.c",
+      "-o",
+      "znano4_enc.o"
+    ],
+    [
+      "clang",
+      "-O3",
+      "-std=c11",
+      "-fPIC",
+      "-I",
+      ".",
+      "-c",
+      "znano4_dec.c",
+      "-o",
+      "znano4_dec.o"
+    ],
+    [
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-I",
+      ".",
+      "-c",
+      "nano_api.cpp",
+      "-o",
+      "nano_api.o"
+    ],
+    [
+      "clang++",
+      "-O3",
+      "-std=c++17",
+      "-fPIC",
+      "-I",
+      ".",
+      "-c",
+      "bench.cpp",
+      "-o",
+      "bench.o"
+    ],
+    [
+      "clang++",
+      "-dynamiclib",
+      "znano4_enc.o",
+      "znano4_dec.o",
+      "nano_api.o",
+      "bench.o",
+      "-o",
+      "bench.dylib"
+    ]
+  ]
+}
