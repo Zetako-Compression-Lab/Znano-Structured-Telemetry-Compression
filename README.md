@@ -14,6 +14,10 @@ On 17 telemetry batches, ZNano v4 used 43.46% fewer compressed bytes than NanoV3
 
 ZNano v4 reduced the byte count by 58.9% on satellite telemetry, 38.0% on drone telemetry, 84.3% on smart meters and 79.5% on maritime AIS messages. All 107,869 batches decoded byte for byte. [Read the December 2026 results and methodology](docs/benchmarks/2026-12-01-znano-v4/README.md)
 
+## ZNano v4 on Arm Cortex-M0 and FPGA
+
+The ZNano v4 Mini encoder and decoder total **2,392 bytes of code** in the Arm Cortex-M0 build tested in emulation. On a physical Trenz CR00103 FPGA board, both C codecs ran on a RISC-V soft core and matched the reference in **235,560 test cases**. [Read the hardware test results](docs/benchmarks/2026-12-04-znano-v4-hardware/README.md)
+
 ## Verified public snapshot
 
 | Metric | Current evidence |
