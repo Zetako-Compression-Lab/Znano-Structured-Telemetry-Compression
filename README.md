@@ -2,27 +2,73 @@
 
 **Proprietary lossless compression for structured telemetry, metering, and constrained embedded systems.**
 
-> **ZNano** is the current product name. Earlier benchmark material may refer to **NanoV3**; both names belong to the same technology lineage.
+This repository documents ZNano benchmarks, hardware validation and integration. Earlier generations appear in the evidence under the names NanoV3 and ZHex.
 
-ZNano is built for structured device payloads where exact reconstruction, small implementation footprint, predictable integration behavior, and measurable bandwidth reduction matter. This repository is the **public technical showcase** for ZNano. The proprietary core source, protected releases, internal test tooling, and customer-specific integrations remain private.
+[December v4 results](#december-2026-results--znano-v4) · [Earlier validation](#earlier-validation) · [Integration model](#integration-model) · [Public claims](docs/PUBLIC_CLAIMS.md)
 
-## NanoV3.1 vs ZNano v4
+## December 2026 results — ZNano v4
 
-On 17 telemetry batches, ZNano v4 used **43.46% fewer compressed bytes** than NanoV3.1. On an Apple M4, v4 decoded **7.70× faster** and took **2.00× as long to encode**. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](https://github.com/Zetako-Compression-Lab/Znano-Structured-Telemetry-Compression/tree/main/docs/benchmarks/2026-12-01-nanov31-vs-znano-v4)
-
-## ZNano v4 application benchmarks
-
-ZNano v4 reduced the byte count by 58.9% on satellite telemetry, 38.0% on drone telemetry, 84.3% on smart meters and 79.5% on maritime AIS messages. All 107,869 batches decoded byte for byte. [Read the December 2026 results and methodology](docs/benchmarks/2026-12-01-znano-v4/README.md)
-
-## ZNano v4 on Arm Cortex-M0 and FPGA
+### 4 December · Cortex-M0 and FPGA validation
 
 The ZNano v4 Mini encoder and decoder total **2,392 bytes of code** in the Arm Cortex-M0 build tested in emulation. On a physical Trenz CR00103 FPGA board, both C codecs ran on a RISC-V soft core and matched the reference in **235,560 test cases**. [Read the hardware test results](docs/benchmarks/2026-12-04-znano-v4-hardware/README.md)
 
-## Historical host benchmark — August 2026
+### 1 December · NanoV3.1 vs ZNano v4
+
+On 17 telemetry batches, ZNano v4 used **43.46% fewer compressed bytes** than NanoV3.1. On an Apple M4, v4 decoded **7.70× faster** and took **2.00× as long to encode**. Both versions recovered all 344 frames exactly. [Comparison, per-batch data and methodology](docs/benchmarks/2026-12-01-nanov31-vs-znano-v4/README.md)
+
+### 1 December · Application benchmarks
+
+ZNano v4 reduced the byte count by 58.9% on satellite telemetry, 38.0% on drone telemetry, 84.3% on smart meters and 79.5% on maritime AIS messages. All 107,869 batches decoded byte for byte. [Read the December 2026 results and methodology](docs/benchmarks/2026-12-01-znano-v4/README.md)
+
+## Earlier validation
+
+The October FPGA reports cover RTL simulation, mapping and formal proofs. The December FPGA board run above executed the C codecs on a RISC-V soft core. Each report defines the system and behavior it tested.
+
+### FPGA RTL simulation — October 2026
+
+In October 2026, RTL simulation matched the C reference on **156 application transactions** with zero failures. The **17 original telemetry batches** compressed from **22,132 to 6,052 bytes** (72.65% weighted reduction on this supplied set). Exploratory Yosys mappings were completed for **Artix-7 and Gowin GW2A**.
+
+These are **pre-hardware engineering results**: no FPGA board execution, timing closure, Fmax, or power measurements are claimed. The hardware decoder is not yet implemented in RTL.
+
+**[Read the ZNano FPGA engineering report →](docs/FPGA_PREHARDWARE_2026-10-15.md)**
+
+### Configurable FPGA encoder — October 2026 update
+
+The configurable encoder evaluation included a **4 KiB compact encoder** (versus 32 KiB general frame memory), **11.66% fewer simulated cycles** across the 17 original telemetry lots, and **74,412 passing simulation transactions** across six configurations. The measured compression on those lots remains **72.65% weighted reduction**, with identical encoded outputs in the executed regressions.
+
+Exploratory Artix-7 and Gowin mappings show **87.5% fewer frame-memory blocks** for the compact configuration. These results do **not** establish physical clock speed, power, or board readiness; some formal verification jobs remain incomplete due to solver timeouts.
+
+**[Read the configurable FPGA encoder evaluation →](docs/FPGA_CONFIGURABLE_ENCODER_2026-10-15.md)**
+
+### FPGA formal verification — October 2026
+
+The configurable ZNano FPGA encoder has completed a decomposed formal campaign with **174/174 positive proof jobs passing**: **132 unbounded safety proofs** and **42 bounded transaction partitions**. Two intentionally faulty controls produced expected counterexamples. A fresh **936-transaction simulation replay** matched retained results; the prior 74,412-transaction regression remains separate evidence.
+
+The proofs are **scope-limited**, not universal end-to-end equivalence. Some broader obligations remain open, and no physical FPGA timing, power, or board measurements are claimed.
+
+**[Read the formal verification update →](docs/FPGA_FORMAL_VERIFICATION_2026-10-15.md)**
+
+### FPGA formal verification on real telemetry frames — October 2026
+
+The real-telemetry campaign extended scoped formal verification to **all five supplied telemetry message-width profiles** and frames of **6–40 messages**. **144/144 selected positive proof jobs passed** (68 unbounded safety jobs and 76 bounded local lemmas), alongside **3,150 passing RTL simulation transactions** on 175 real-data prefixes. Compact-fast required **11.218% fewer simulated cycles** than reference RTL on the 175 continuous-traffic cases, with identical encoded output.
+
+The contracts are compositional and scope-limited; an integrated classification proof still times out, and no top-level C-to-RTL equivalence theorem or physical FPGA performance is claimed.
+
+**[Read the real-telemetry formal verification report →](docs/FPGA_REAL_TELEMETRY_FORMAL_2026-10-15.md)**
+
+### ESP32-C3 / QEMU embedded benchmark (October 2026)
+
+In a controlled ESP-IDF / QEMU experiment on **six synthetic structured-telemetry workloads**, ZNano completed **270/270 exact round trips** and reached **76.79% byte reduction** on the tested regular-industrial 256-record batch. The linked encoder + decoder contributed **3,757 B of flash** and requested **zero dynamic memory allocations** in this test.
+
+These are **emulated-target, workload-specific results**, not physical-board timing, energy, Wi-Fi/BLE, or customer-data-average claims. The supporting raw evidence package is not yet published in this repository.
+
+**[Read the full ESP32-C3 benchmark report →](docs/ESP32C3_QEMU_REPORT.md)**
+
+### Historical host benchmark — August 2026
 
 | Metric | Published evidence |
 |---|---:|
-| SHA-verified structured rerun rows | **10 / 10 pass** |
+| Structured rows with exact SHA-256 recovery | **10 / 17** |
 | SHA-verified incompressible control rows | **4 / 4 pass** |
 | Verified structured reduction range | **23.46% – 90.85%** |
 | Verified structured mean reduction | **56.32%** |
@@ -32,49 +78,11 @@ The ZNano v4 Mini encoder and decoder total **2,392 bytes of code** in the Arm C
 | Max host RSS delta in the rerun | **64 KB** |
 | MCU SDK targets represented in build artifacts | **Cortex-M0/M0+, M3, M4, M4F** |
 
-The 15 August benchmark used **Darwin 25.5.0 arm64**, with **30 measured runs after 5 warmups** per encode/decode command. The table reports host CLI measurements from that campaign. [Read the August benchmark](docs/BENCHMARKS_2026-08-15.md).
-
-## ESP32-C3 / QEMU embedded benchmark (October 2026)
-
-In a controlled ESP-IDF / QEMU experiment on **six synthetic structured-telemetry workloads**, ZNano completed **270/270 exact round trips** and reached **76.79% byte reduction** on the tested regular-industrial 256-record batch. The linked encoder + decoder contributed **3,757 B of flash** and requested **zero dynamic memory allocations** in this test.
-
-These are **emulated-target, workload-specific results**, not physical-board timing, energy, Wi-Fi/BLE, or customer-data-average claims. The supporting raw evidence package is not yet published in this repository.
-
-**[Read the full ESP32-C3 benchmark report →](docs/ESP32C3_QEMU_REPORT.md)**
-
-## Historical ZNano RTL simulation — October 2026
-
-ZNano is also being evaluated as a **hardware-oriented lossless telemetry encoder**. In October 2026, RTL simulation matched the C reference on **156 application transactions** with zero failures. The **17 original telemetry batches** compressed from **22,132 to 6,052 bytes** (72.65% weighted reduction on this supplied set). Exploratory Yosys mappings were completed for **Artix-7 and Gowin GW2A**.
-
-These are **pre-hardware engineering results**: no FPGA board execution, timing closure, Fmax, or power measurements are claimed. The hardware decoder is not yet implemented in RTL.
-
-**[Read the ZNano FPGA engineering report →](docs/FPGA_PREHARDWARE_2026-10-15.md)**
-
-## Configurable FPGA encoder — October 2026 update
-
-The latest pre-hardware evaluation includes a **4 KiB compact encoder** (versus 32 KiB general frame memory), **11.66% fewer simulated cycles** across the 17 original telemetry lots, and **74,412 passing simulation transactions** across six configurations. The measured compression on those lots remains **72.65% weighted reduction**, with identical encoded outputs in the executed regressions.
-
-Exploratory Artix-7 and Gowin mappings show **87.5% fewer frame-memory blocks** for the compact configuration. These results do **not** establish physical clock speed, power, or board readiness; some formal verification jobs remain incomplete due to solver timeouts.
-
-**[Read the configurable FPGA encoder evaluation →](docs/FPGA_CONFIGURABLE_ENCODER_2026-10-15.md)**
-
-## FPGA formal verification — October 2026
-
-The configurable ZNano FPGA encoder has completed a decomposed formal campaign with **174/174 positive proof jobs passing**: **132 unbounded safety proofs** and **42 bounded transaction partitions**. Two intentionally faulty controls produced expected counterexamples. A fresh **936-transaction simulation replay** matched retained results; the prior 74,412-transaction regression remains separate evidence.
-
-The proofs are **scope-limited**, not universal end-to-end equivalence. Some broader obligations remain open, and no physical FPGA timing, power, or board measurements are claimed.
-
-**[Read the formal verification update →](docs/FPGA_FORMAL_VERIFICATION_2026-10-15.md)**
-
-## FPGA formal verification on real telemetry frames — October 2026
-
-A new pre-hardware campaign extends scoped formal verification to **all five supplied telemetry message-width profiles** and frames of **6–40 messages**. **144/144 selected positive proof jobs passed** (68 unbounded safety jobs and 76 bounded local lemmas), alongside **3,150 passing RTL simulation transactions** on 175 real-data prefixes. Compact-fast required **11.218% fewer simulated cycles** than reference RTL on the 175 continuous-traffic cases, with identical encoded output.
-
-The contracts are compositional and scope-limited; an integrated classification proof still times out, and no top-level C-to-RTL equivalence theorem or physical FPGA performance is claimed.
-
-**[Read the real-telemetry formal verification report →](docs/FPGA_REAL_TELEMETRY_FORMAL_2026-10-15.md)**
+The 15 August benchmark used **Darwin 25.5.0 arm64**, with **30 measured runs after 5 warmups** per encode/decode command. The reduction range, mean and median use the ten structured rows with exact SHA-256 recovery. [Read the August benchmark](docs/BENCHMARKS_2026-08-15.md).
 
 ## Benchmark visuals
+
+The telemetry and footprint charts below accompany the earlier host and MCU SDK validation.
 
 ### Verified structured reduction by device
 
