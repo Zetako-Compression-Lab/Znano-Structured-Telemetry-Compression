@@ -8,7 +8,7 @@ ZNano is built for structured device payloads where exact reconstruction, small 
 
 ## NanoV3.1 vs ZNano v4
 
-On 17 telemetry batches, ZNano v4 used 43.46% fewer compressed bytes than NanoV3.1 and decoded 7.70× faster on an Apple M4. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](https://github.com/Zetako-Compression-Lab/Znano-Structured-Telemetry-Compression/tree/main/docs/benchmarks/2026-12-01-nanov31-vs-znano-v4)
+On 17 telemetry batches, ZNano v4 used **43.46% fewer compressed bytes** than NanoV3.1. On an Apple M4, v4 decoded **7.70× faster** and took **2.00× as long to encode**. Both versions recovered all 344 frames exactly. [See the size, timing and recovery comparison](https://github.com/Zetako-Compression-Lab/Znano-Structured-Telemetry-Compression/tree/main/docs/benchmarks/2026-12-01-nanov31-vs-znano-v4)
 
 ## ZNano v4 application benchmarks
 
@@ -18,23 +18,21 @@ ZNano v4 reduced the byte count by 58.9% on satellite telemetry, 38.0% on drone 
 
 The ZNano v4 Mini encoder and decoder total **2,392 bytes of code** in the Arm Cortex-M0 build tested in emulation. On a physical Trenz CR00103 FPGA board, both C codecs ran on a RISC-V soft core and matched the reference in **235,560 test cases**. [Read the hardware test results](docs/benchmarks/2026-12-04-znano-v4-hardware/README.md)
 
-## Verified public snapshot
+## Historical host benchmark — August 2026
 
-| Metric | Current evidence |
+| Metric | Published evidence |
 |---|---:|
 | SHA-verified structured rerun rows | **10 / 10 pass** |
 | SHA-verified incompressible control rows | **4 / 4 pass** |
 | Verified structured reduction range | **23.46% – 90.85%** |
 | Verified structured mean reduction | **56.32%** |
 | Verified structured median reduction | **58.14%** |
-| Fresh host encode mean | **1.407 ms** |
-| Fresh host decode mean | **1.537 ms** |
-| Max host RSS delta in fresh rerun | **64 KB** |
+| Host encode mean | **1.407 ms** |
+| Host decode mean | **1.537 ms** |
+| Max host RSS delta in the rerun | **64 KB** |
 | MCU SDK targets represented in build artifacts | **Cortex-M0/M0+, M3, M4, M4F** |
 
-Fresh host reruns were executed on **Darwin 25.5.0 arm64**, with **30 measured runs after 5 warmups** per encode/decode command. Host timing is not MCU cycle timing.
-
-> **Benchmark refresh in progress:** the current public figures above are preserved from the last completed rerun until the expanded matrix and current binary are fully re-measured. New integration capabilities documented below are not used to rewrite historical benchmark values.
+The 15 August benchmark used **Darwin 25.5.0 arm64**, with **30 measured runs after 5 warmups** per encode/decode command. The table reports host CLI measurements from that campaign. [Read the August benchmark](docs/BENCHMARKS_2026-08-15.md).
 
 ## ESP32-C3 / QEMU embedded benchmark (October 2026)
 
@@ -44,7 +42,7 @@ These are **emulated-target, workload-specific results**, not physical-board tim
 
 **[Read the full ESP32-C3 benchmark report →](docs/ESP32C3_QEMU_REPORT.md)**
 
-## FPGA research — October 2026
+## Historical ZNano RTL simulation — October 2026
 
 ZNano is also being evaluated as a **hardware-oriented lossless telemetry encoder**. In October 2026, RTL simulation matched the C reference on **156 application transactions** with zero failures. The **17 original telemetry batches** compressed from **22,132 to 6,052 bytes** (72.65% weighted reduction on this supplied set). Exploratory Yosys mappings were completed for **Artix-7 and Gowin GW2A**.
 
@@ -122,13 +120,13 @@ The preserved Ripple real-data regression set still provides useful historical e
 
 The public history intentionally documents outcomes and engineering evolution without disclosing the proprietary compression mechanism.
 
-## What is verified today
+## August host benchmark and established SDK evidence
 
 - **Lossless round-trip** on the 10 structured rerun rows whose normalized decoded output matches the input SHA-256.
-- **Lossless round-trip** on all 4 deterministic incompressible control cases in the fresh rerun.
+- **Lossless round-trip** on all 4 deterministic incompressible control cases in the August rerun.
 - **Concatenated multi-frame processing** with 6, 10, 20, and 40-frame cases depending on dataset.
 - **Decode-all stream mode** using `d 0` in the benchmark path.
-- **Host timing and RSS behavior** for the current CLI benchmark binary.
+- **Host timing and RSS behavior** for the CLI binary used in the August rerun.
 - **SDK build artifacts and footprint measurements** for Cortex-M0/M0+, Cortex-M3, Cortex-M4 soft-float, and Cortex-M4F hard-float.
 - The optimized MCU SDK implementation path is documented as using **fixed internal buffers and no dynamic allocation**; this statement does not apply to every historical/legacy source path.
 
@@ -144,7 +142,7 @@ Practical uses include:
 
 Random access is an addressing capability, not a loss-tolerance feature. The compressed stream must be available in randomly readable storage or already buffered before selective decoding is requested.
 
-Dedicated selective-decode timing and working-memory measurements will be added to the benchmark set after the current rerun is complete.
+The December comparison verifies individual frame recovery. Its timing figures cover encoding and decoding whole batches.
 
 ## Payload scrambling
 
@@ -206,7 +204,10 @@ For random access, scrambling, size limits, evidence classification, CLI behavio
 
 ## Documentation
 
-- [`docs/BENCHMARKS_2026-08-15.md`](docs/BENCHMARKS_2026-08-15.md) — last completed host rerun; will be replaced when the expanded current rerun is complete
+- [December v4 comparison](docs/benchmarks/2026-12-01-nanov31-vs-znano-v4/README.md) — byte counts, CPU timings and exact frame recovery
+- [December v4 application benchmarks](docs/benchmarks/2026-12-01-znano-v4/README.md) — four tested applications and machine-readable results
+- [December v4 embedded validation](docs/benchmarks/2026-12-04-znano-v4-hardware/README.md) — Cortex-M0 emulation and physical FPGA soft-core execution
+- [`docs/BENCHMARKS_2026-08-15.md`](docs/BENCHMARKS_2026-08-15.md) — historical host CLI benchmark
 - [`docs/RIPPLE_TO_ZNANO.md`](docs/RIPPLE_TO_ZNANO.md) — origins in the Ripple gas-meter telemetry POC and evolution toward the current device-agnostic model
 - [`docs/RIPPLE_ZHEX_LEGACY_BENCHMARK.md`](docs/RIPPLE_ZHEX_LEGACY_BENCHMARK.md) — historical real-data Ripple regression benchmark
 - [`docs/PUBLIC_CLAIMS.md`](docs/PUBLIC_CLAIMS.md) — claims that are currently supportable and claims to avoid
