@@ -1,6 +1,8 @@
 # ZNano
 
-**Proprietary lossless compression for structured telemetry, metering, and constrained embedded systems.**
+ZNano v4 compresses structured sensor readings on embedded devices. It lets a receiver recover the original readings byte for byte. To size a deployment, compare the compressed batch with the radio payload limit and measure encoding time and memory on the target device.
+
+[Product page](https://zetako.ai/products/znano) · [Test a payload](https://zetako.ai/demo#znano) · [Interpret the measurements](https://zetako.ai/reference/znano) · [Request a quote](https://zetako.ai/contact?topic=znano) · [Cite the results](CITATION.cff)
 
 This repository documents ZNano benchmarks, hardware validation and integration. Earlier generations appear in the evidence under the names NanoV3 and ZHex.
 
@@ -246,7 +248,7 @@ For random access, scrambling, size limits, evidence classification, CLI behavio
 For technical evaluation, licensing, or integration discussions:
 
 **Zetako S.à r.l. — Luxembourg**  
-**https://zetako.ai/**  
+[ZNano product information](https://zetako.ai/products/znano) ·
 **contact@zetako.ai**
 
 ---

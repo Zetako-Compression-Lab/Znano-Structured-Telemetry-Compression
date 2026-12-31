@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: Please cite these measurements with the test date and configuration from
+  the relevant report.
+title: ZNano v4 telemetry compression benchmarks and embedded validation
+type: dataset
+authors:
+- name: Zetako Compression Lab
+  website: https://zetako.ai/
+repository-code: https://github.com/Zetako-Compression-Lab/Znano-Structured-Telemetry-Compression
+url: https://zetako.ai/products/znano
+keywords:
+- embedded-systems
+- iot
+- telemetry
+- sensor-data
+- compression
+- lossless-compression
+- microcontroller
+- fpga
+- smart-metering
+- satellite-telemetry
+- data-compression
